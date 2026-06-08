@@ -3,21 +3,54 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>うらない</title>
     <style>
-
-            background-color: #f4f0c6;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-      #dialog1,
-       #dialog2 {
-            width: 250px;
+        body {
+            background: linear-gradient(135deg, #f4f0c6 0%, #faf8f3 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+            padding: 20px;
+        }
+
+        #dialog1,
+        #dialog2 {
+            max-width: 100%;
+            width: 100%;
+            max-width: 360px;
             margin: auto;
-            margin-top: 25vh;
-            padding: 30px 20px;
+            margin-top: 20vh;
+            padding: 40px 25px;
             text-align: center;
-            border: 1px solid #fffbd5;
-            box-shadow: 2px 2px 4px #fffbd5;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #dialog1 > p {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: 0.5px;
         }
 
         #dialog2 {
@@ -25,35 +58,132 @@
         }
 
         #dialog2 p {
-            font-size: 40px;
-            margin: 0 0 10px 0;
+            font-size: 48px;
+            margin: 0 0 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        #color {
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .button-grid button {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .button-grid button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        #again {
+            display: block;
+            width: calc(100% - 16px);
+            padding: 14px 16px;
+            margin: 20px 8px 0 8px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #again:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        #color,
+        #item {
             font-size: 16px;
-            margin-top: 8px;
+            margin: 15px 0;
+            color: #555;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 12px;
+        }
+
+        #color-name,
+        #item-name {
+            font-weight: 600;
+            color: #333;
         }
 
         #color-swatch {
             display: inline-block;
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             vertical-align: middle;
-            margin-left: 8px;
-            border: 1px solid #ccc;
+            margin-left: 10px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
 
-        #again {
-            margin-top: 8px;
-        }   
+        @media (max-width: 375px) {
+            #dialog1,
+            #dialog2 {
+                margin-top: 15vh;
+                padding: 30px 20px;
+                max-width: 100%;
+            }
+
+            #dialog2 p {
+                font-size: 42px;
+            }
+
+            #dialog1 > p {
+                font-size: 20px;
+            }
+
+            .button-grid button {
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+        }
     </style>
 </head>
 
 <body>
     <div id="dialog1">
-        <p>あなたの星座はなんですか？</p> <button>おひつじ座</button> <button>おうし座</button> <button>ふたご座</button> <button>かに座</button>
-        <button>しし座</button> <button>おとめ座</button> <button>てんびん座</button> <button>さそり座</button> <button>いて座</button>
-        <button>やぎ座</button> <button>みずがめ座</button> <button>うお座</button>
+        <p>あなたの星座はなんですか？</p>
+        <div class="button-grid">
+            <button>おひつじ座</button>
+            <button>おうし座</button>
+            <button>ふたご座</button>
+            <button>かに座</button>
+            <button>しし座</button>
+            <button>おとめ座</button>
+            <button>てんびん座</button>
+            <button>さそり座</button>
+            <button>いて座</button>
+            <button>やぎ座</button>
+            <button>みずがめ座</button>
+            <button>うお座</button>
+        </div>
     </div>
 
     <div id="dialog2">
@@ -65,7 +195,7 @@
 
     <script>
         const dialog1 = document.getElementById("dialog1");
-        const buttons = dialog1.getElementsByTagName("button");
+        const buttons = dialog1.querySelectorAll(".button-grid button");
         const dialog2 = document.getElementById("dialog2");
         const result = document.getElementById("result");
         const again = document.getElementById("again");
@@ -86,11 +216,10 @@
             { name: "水色", code: "#5fcde4" },
             { name: "茶色", code: "#a0522d" },
             { name: "黒", code: "#2c3e50" },
-            { name: "白", code: "#ffffff" },
+            { name: "白", code: "#f0f0f0" },
             { name: "金", code: "#d4af37" }
         ];
 
-        // 追加: ラッキーアイテム配列
         const luckyItems = [
             "四つ葉のクローバー",
             "赤い糸",
@@ -110,21 +239,20 @@
             return arr[Math.floor(Math.random() * arr.length)];
         }
 
-        for (let i = 0; i < buttons.length; i++) {
-            buttons[i].addEventListener("click", () => {
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
                 result.textContent = randomFrom(fortunes);
 
                 const color = randomFrom(luckyColors);
                 colorName.textContent = color.name;
                 colorSwatch.style.backgroundColor = color.code;
 
-                // ラッキーアイテムをランダムに選ぶ
                 itemName.textContent = randomFrom(luckyItems);
 
                 dialog1.style.display = "none";
                 dialog2.style.display = "block";
             });
-        }
+        });
 
         again.addEventListener("click", () => {
             dialog2.style.display = "none";
@@ -137,3 +265,5 @@
         });
     </script>
 </body>
+
+</html>
